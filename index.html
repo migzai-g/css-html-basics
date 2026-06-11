@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>html.ref — cheatsheet</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wdth,wght@75,300;75,400;75,600&display=swap" rel="stylesheet">
+  <style>
+
+    /* ════════════════════════════════════════════════════
+       :root — variáveis globais
+    ════════════════════════════════════════════════════ */
+    :root {
+      --bg: #1a1c1a;
+      --bg2: #222422;
+      --bg3: #2a2d2a;
+      --border: #3a3f3a;
+      --green: #73d46e;
+      --green-dim: #4a8c47;
+      --amber: #d4a843;
+      --blue: #6ba3d6;
+      --red: #cc6b6b;
+      --text: #c8d0c0;
+      --text-dim: #7a8a74;
+      --text-bright: #e8f0e0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inconsolata', monospace;
+      font-size: 15px;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,0.03) 2px,
+        rgba(0,0,0,0.03) 4px
+      );
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    .wrapper {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    /* header */
+    .header {
+      margin-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.5rem;
+    }
+
+    .ascii-logo {
+      color: var(--green);
+      font-size: 11px;
+      line-height: 1.25;
+      white-space: pre;
+      margin-bottom: 1rem;
+      opacity: 0.9;
+      text-shadow: 0 0 8px rgba(115, 212, 110, 0.4); /* Glow estilo monitor antigo */
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 12px;
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      color: var(--text-dim);
+    }
+
+    .badge.green { border-color: var(--green-dim); color: var(--green); }
+
+    .prompt-line {
+      color: var(--text-dim);
+      font-size: 14px;
+      margin-top: 0.75rem;
+      text-shadow: 0 0 2px rgba(255, 255, 255, 0.2);
+    }
+
+    .prompt-line .user { color: var(--green); }
+    .prompt-line .host { color: var(--blue); }
+    .prompt-line .path { color: var(--amber); }
+    .prompt-line .cmd { color: var(--text-bright); }
+    
+    /* Cursor CMD Piscante */
+    .cursor {
+      display: inline-block;
+      width: 8px;
+      height: 15px;
+      background-color: var(--text-bright);
+      vertical-align: middle;
+      animation: blink 1s step-end infinite;
+      margin-left: 4px;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* tabs */
+    .tabs-bar {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 0;
+      margin-bottom: 0;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tabs-bar::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--text-dim);
+      font-family: 'Inconsolata', monospace;
+      font-size: 13px;
+      padding: 9px 14px;
+      cursor: pointer;
+      white-space: nowrap;
+      margin-bottom: -1px;
+      transition: color 0.1s;
+      flex-shrink: 0;
+    }
+
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active {
+      color: var(--green);
+      border-bottom-color: var(--green);
+      text-shadow: 0 0 5px rgba(115, 212, 110, 0.3);
+    }
+
+    .panel { display: none; padding: 1.5rem 0; }
+    .panel.active { display: block; }
+
+    /* sections */
+    .section { margin-bottom: 2rem; }
+
+    .section-label {
+      font-size: 12px;
+      color: var(--green-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* code & text */
+    .code-block {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--green-dim);
+      border-radius: 2px;
+      padding: 14px 18px;
+      font-size: 13px;
+      line-height: 1.8;
+      white-space: pre;
+      overflow-x: auto;
+      margin-bottom: 1rem;
+      color: var(--text);
+    }
+
+    .kw { color: var(--blue); }
+    .val { color: var(--green); }
+    .prop { color: var(--amber); }
+    .cm { color: var(--text-dim); }
+    .str { color: #b98fff; }
+
+    .note {
+      font-size: 13px;
+      color: var(--text-dim);
+      padding: 8px 12px;
+      border-left: 2px solid var(--amber);
+      background: var(--bg2);
+      margin-top: -0.5rem;
+      margin-bottom: 1rem;
+    }
+    .note .hl { color: var(--amber); }
+
+    /* footer */
+    .footer {
+      margin-top: 3rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-dim);
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+    }
+    
+    @media (max-width: 740px) {
+      .tab-btn { font-size: 12px; padding: 8px 9px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+
+    <header class="header">
+      <div class="ascii-logo">  _     _             _              __
+ | |__ | |_ _ __ ___ | |      _ __ ___| |
+ | '_ \| __| '_ ` _ \| |     | '__/ _ \ |
+ | | | | |_| | | | | | |___  | | |  __/ |
+ |_| |_|\__|_| |_| |_|_____| |_|  \___|_|</div>
+      <div class="header-meta">
+        <span class="badge green">v0.6</span>
+        <span class="badge">HTML + CSS + JS</span>
+        <span class="badge">referência pessoal</span>
+      </div>
+      <div class="prompt-line">
+        <span class="user">mig</span>@<span class="host">debian</span>:<span class="path">~/dev</span>$ <span class="cmd">cat cheatsheet.md</span><span class="cursor"></span>
+      </div>
+    </header>
+
+    <div class="tabs-bar">
+      <button class="tab-btn active" onclick="show('html', this)">html</button>
+      <button class="tab-btn" onclick="show('js-var', this)">js: variáveis</button>
+      <button class="tab-btn" onclick="show('js-cond', this)">js: if/else</button>
+      <button class="tab-btn" onclick="show('js-loop', this)">js: loops</button>
+      <button class="tab-btn" onclick="show('box', this)">css: box model</button>
+      <button class="tab-btn" onclick="show('flex', this)">css: flexbox</button>
+      <button class="tab-btn" onclick="show('grid', this)">css: grid</button>
+    </div>
+
+    <div id="html" class="panel active">
+      <div class="section">
+        <div class="section-label">estrutura base</div>
+        <div class="code-block"><span class="kw">&lt;!DOCTYPE html&gt;</span>
+<span class="kw">&lt;html</span> <span class="prop">lang</span>=<span class="str">"pt-BR"</span><span class="kw">&gt;</span>
+  <span class="kw">&lt;head&gt;</span>
+    <span class="kw">&lt;meta</span> <span class="prop">charset</span>=<span class="str">"UTF-8"</span><span class="kw">&gt;</span>
+    <span class="kw">&lt;title&gt;</span>título da aba<span class="kw">&lt;/title&gt;</span>
+  <span class="kw">&lt;/head&gt;</span>
+  <span class="kw">&lt;body&gt;</span>
+    <span class="cm">&lt;!-- conteúdo aqui --&gt;</span>
+  <span class="kw">&lt;/body&gt;</span>
+<span class="kw">&lt;/html&gt;</span></div>
+      </div>
+    </div>
+
+    <div id="js-var" class="panel">
+      <div class="section">
+        <div class="section-label">armazenando dados (let e const)</div>
+        <p style="color:var(--text-dim); font-size:13px; margin-bottom:1rem;">
+          Variáveis são espaços na memória do computador. Use <strong>const</strong> quando o valor for permanente e <strong>let</strong> quando o valor for sofrer reatribuição ao longo do código.
+        </p>
+        <div class="code-block"><span class="cm">// 'const' para valores que nunca mudam</span>
+<span class="kw">const</span> <span class="prop">nomePersonagem</span> = <span class="str">"Arqueiro"</span>;
+<span class="kw">const</span> <span class="prop">vidaMaxima</span> = <span class="val">100</span>;
+
+<span class="cm">// 'let' para valores que vão mudar durante o jogo</span>
+<span class="kw">let</span> <span class="prop">madeira</span> = <span class="val">8</span>;
+<span class="kw">let</span> <span class="prop">pedra</span> = <span class="val">15</span>;
+
+<span class="cm">// Somando variáveis</span>
+<span class="kw">let</span> <span class="prop">totalMateriais</span> = madeira + pedra;
+
+<span class="prop">console</span>.<span class="kw">log</span>(<span class="str">"Inventário de "</span> + nomePersonagem);
+<span class="prop">console</span>.<span class="kw">log</span>(<span class="str">"Total de materiais: "</span> + totalMateriais);</div>
+        <div class="note">Nunca use a sintaxe antiga <span class="hl">var</span> para evitar problemas de escopo de código.</div>
+      </div>
+    </div>
+
+    <div id="js-cond" class="panel">
+      <div class="section">
+        <div class="section-label">tomando decisões (if / else)</div>
+        <p style="color:var(--text-dim); font-size:13px; margin-bottom:1rem;">
+          Permite que o código siga caminhos diferentes baseado em testes lógicos (verdadeiro ou falso).
+        </p>
+        <div class="code-block"><span class="kw">let</span> <span class="prop">staminaAtual</span> = <span class="val">10</span>;
+<span class="kw">const</span> <span class="prop">custoAtaque</span> = <span class="val">15</span>;
+
+<span class="cm">// Avalia se a estamina é suficiente para o ataque</span>
+<span class="kw">if</span> (staminaAtual >= custoAtaque) {
+  
+  <span class="prop">console</span>.<span class="kw">log</span>(<span class="str">"Flecha Disparada!"</span>);
+  staminaAtual -= custoAtaque; <span class="cm">// Subtrai o valor</span>
+
+} <span class="kw">else</span> {
+  
+  <span class="cm">// O 'else' captura qualquer cenário em que a pergunta do 'if' seja falsa</span>
+  <span class="prop">console</span>.<span class="kw">log</span>(<span class="str">"Sem Stamina suficiente!"</span>);
+
+}</div>
+        <div class="note">CUIDADO: O <span class="hl">;</span> (ponto e vírgula) funciona como um ponto final. Nunca coloque ele após os parênteses do <span class="hl">if</span>, senão ele encerra o teste antes de ler o bloco das chaves <span class="hl">{ }</span>.</div>
+      </div>
+    </div>
+
+    <div id="js-loop" class="panel">
+      <div class="section">
+        <div class="section-label">automatizando repetições (for e while)</div>
+        <p style="color:var(--text-dim); font-size:13px; margin-bottom:1rem;">
+          O loop repete um bloco de código de forma extremamente rápida. Útil para percorrer listas, aplicar dano contínuo, etc.
+        </p>
+        <div class="code-block"><span class="kw">let</span> <span class="prop">stamina</span> = <span class="val">20</span>;
+<span class="kw">let</span> <span class="prop">ataque</span> = <span class="val">5</span>;
+
+<span class="cm">// O FOR agrupa: (variável de início; condição de parada; passo)</span>
+<span class="cm">// O loop roda enquanto o 'i' for menor que 4 E a stamina for maior que 0</span>
+<span class="kw">for</span> (<span class="kw">let</span> <span class="prop">i</span> = <span class="val">0</span>; i < <span class="val">4</span> && stamina > <span class="val">0</span>; i++) {
+  
+  stamina -= ataque;
+  <span class="prop">console</span>.<span class="kw">log</span>(<span class="str">"Atacando... Stamina restante: "</span> + stamina);
+
+}
+
+<span class="cm">// Checagem pós-batalha</span>
+<span class="kw">if</span> (stamina === <span class="val">0</span>) {
+  stamina += <span class="val">20</span>;
+  <span class="prop">console</span>.<span class="kw">log</span>(<span class="str">"Personagem exausto. Poção usada! Stamina: "</span> + stamina);
+}</div>
+        <div class="note">Use o <span class="hl">for</span> quando souber o número exato de vezes que o código deve repetir. Use o <span class="hl">while</span> quando o loop depender de uma condição abstrata (ex: "enquanto houver inimigos").</div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <span>html.ref + js.ref — uso pessoal</span>
+      <span>mig@debian</span>
+    </footer>
+
+  </div>
+
+  <script>
+    function show(id, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(t => t.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>
